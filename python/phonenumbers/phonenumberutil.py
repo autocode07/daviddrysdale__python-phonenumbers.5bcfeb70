@@ -1790,22 +1790,10 @@ def invalid_example_number(region_code):
     # variety of different lengths for the resulting phone numbers -
     # otherwise they would all be MIN_LENGTH_FOR_NSN digits long.)
     phone_number_length = len(example_number) - 1
-    while phone_number_length >= _MIN_LENGTH_FOR_NSN:
-        number_to_try = example_number[:phone_number_length]
-        try:
-            possibly_valid_number = parse(number_to_try, region_code)
-            if not is_valid_number(possibly_valid_number):
-                return possibly_valid_number
-        except NumberParseException:  # pragma no cover
-            # Shouldn't happen: we have already checked the length, we know
-            # example numbers have only valid digits, and we know the region
-            # code is fine.
-            pass
-        phone_number_length -= 1
 
     # We have a test to check that this doesn't happen for any of our
     # supported regions.
-    return None  # pragma no cover
+    return None
 
 
 def example_number_for_type(region_code, num_type):
