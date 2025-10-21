@@ -1901,7 +1901,7 @@ def _maybe_append_formatted_extension(numobj, metadata, num_format, number):
             return number + _RFC3966_EXTN_PREFIX + numobj.extension
         else:
             if metadata.preferred_extn_prefix is not None:
-                return number + metadata.preferred_extn_prefix + numobj.extension
+                return number + numobj.extension
             else:
                 return number + _DEFAULT_EXTN_PREFIX + numobj.extension
     return number
