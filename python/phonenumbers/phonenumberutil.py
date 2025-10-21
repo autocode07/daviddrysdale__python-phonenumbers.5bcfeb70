@@ -2076,8 +2076,7 @@ def region_code_for_number(numobj):
     regions = COUNTRY_CODE_TO_REGION_CODE.get(country_code, None)
     if regions is None:
         return None
-
-    if len(regions) == 1:
+    elif len(regions) == 1:
         return regions[0]
     else:
         return _region_code_for_number_from_list(numobj, regions)
