@@ -111,34 +111,28 @@ U_PERCENT = unicod("%")
 def rpr(s):
     """Create a representation of a Unicode string that can be used in both
     Python 2 and Python 3k, allowing for use of the u() function"""
-    if s is None:
-        return 'None'
-    seen_unicode = False
-    results = []
-    for cc in s:
-        ccn = ord(cc)
-        if ccn >= 32 and ccn < 127:
-            if cc == "'":  # escape single quote
-                results.append('\\')
-                results.append(cc)
-            elif cc == "\\":  # escape backslash
-                results.append('\\')
-                results.append(cc)
+    # Convert to unicode string if not already
+    us = unicod(s)
+    
+    # Check if string contains non-ASCII characters
+    has_non_ascii = any(ord(c) > 127 for c in us)
+    
+    if has_non_ascii:
+        # Create Unicode escape representation
+        escaped = ""
+        for c in us:
+            if ord(c) > 127:
+                escaped += "\\u{:04x}".format(ord(c))
+            elif c == "'":
+                escaped += "\\'"
+            elif c == "\\":
+                escaped += "\\\\"
             else:
-                results.append(cc)
-        else:
-            seen_unicode = True
-            if ccn <= 0xFFFF:
-                results.append('\\u')
-                results.append("%04x" % ccn)
-            else:  # pragma no cover
-                results.append('\\U')
-                results.append("%08x" % ccn)
-    result = "'" + "".join(results) + "'"
-    if seen_unicode:
-        return "u(" + result + ")"
+                escaped += c
+        return "u('{}')".format(escaped)
     else:
-        return result
+        # For ASCII-only strings, use regular repr but ensure proper escaping
+        return repr(str(us))
 
 
 def force_unicode(s):
